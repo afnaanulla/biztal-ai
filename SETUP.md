@@ -6,26 +6,15 @@
 |------|---------|----------|
 | Python | 3.10+ | python.org |
 | Node.js | 18+ | nodejs.org |
-| Tesseract OCR | 5.x | See below |
+| Groq API Key | - | console.groq.com |
 
 ---
 
-## Step 1 — Install Tesseract OCR (Windows)
+## Step 1 — Get Groq API Key
 
-1. Download the installer from:  
-   **https://github.com/UB-Mannheim/tesseract/wiki**  
-   → Pick `tesseract-ocr-w64-setup-5.x.x.exe`
-
-2. Run the installer. Use the **default install path**:  
-   `C:\Program Files\Tesseract-OCR\`
-
-3. Verify in a new terminal:
-   ```
-   "C:\Program Files\Tesseract-OCR\tesseract.exe" --version
-   ```
-   Expected: `tesseract 5.x.x`
-
-> If you installed to a different path, update `TESSERACT_CMD` in `backend/.env`.
+1. Go to **https://console.groq.com/keys**
+2. Create an API key.
+3. Save it for the Backend `.env` setup.
 
 ---
 
@@ -73,7 +62,7 @@ Frontend runs at: **http://localhost:3000**
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `DATABASE_URL` | `sqlite:///./biztel.db` | SQLite (dev) or Neon PostgreSQL (prod) |
-| `TESSERACT_CMD` | `C:\Program Files\Tesseract-OCR\tesseract.exe` | Path to Tesseract binary |
+| `GROQ_API_KEY` | - | Groq API Key for OCR extraction |
 | `UPLOAD_DIR` | `./uploads` | Where uploaded files are saved |
 
 ---
@@ -90,7 +79,7 @@ Frontend runs at: **http://localhost:3000**
 
 | Problem | Fix |
 |---------|-----|
-| `TesseractNotFoundError` | Check `TESSERACT_CMD` path in `.env` |
+| `Groq API Error` | Check `GROQ_API_KEY` in `.env` |
 | `Database not found` | SQLite file is auto-created; check write permissions |
 | CORS error in browser | Ensure backend is running on port 8000 |
 | Frontend can't reach API | Check `NEXT_PUBLIC_API_URL` in `frontend/.env.local` |
